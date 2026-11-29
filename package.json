@@ -1,0 +1,49 @@
+{
+  "name": "kirana-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test:recipes": "node --import tsx --test src/lib/recipes/*.test.ts src/lib/billing-hold-to-speak.test.ts",
+    "test:firebase-emulator": "node --import tsx scripts/test-firebase-admin.mts",
+    "test:catalog": "node --import tsx --test src/lib/shop-catalog.test.ts",
+    "test:billing": "node --import tsx --test src/lib/billing-customer-flow.test.ts",
+    "test:discover": "node --import tsx --test src/app/discover/demo-data.test.ts",
+    "test:voice": "node --import tsx --test src/lib/voice-product-matcher.test.ts src/lib/product-suggestions.test.ts src/lib/billing-hold-to-speak.test.ts src/lib/vosk-runtime.test.ts src/lib/gnani-correction.test.ts",
+    "setup:vosk": "python scripts/setup-vosk-model.py",
+    "predev": "node scripts/prepare-vosk-browser.mjs",
+    "dev": "next dev",
+    "build": "node scripts/prepare-vosk-browser.mjs && node scripts/verify-vosk-assets.mjs && node scripts/build-next.mjs",
+    "start": "next start",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "date-fns": "^4.1.0",
+    "firebase": "^12.12.1",
+    "firebase-admin": "^14.5.1",
+    "fuse.js": "^7.1.0",
+    "html2canvas": "^1.4.1",
+    "lucide-react": "^0.475.0",
+    "next": "^16.2.4",
+    "qrcode": "1.5.4",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "vosk-browser": "0.0.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.2.0",
+    "tailwindcss": "^4",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5"
+  },
+  "prisma": {
+    "seed": "npx tsx prisma/seed.ts"
+  }
+}

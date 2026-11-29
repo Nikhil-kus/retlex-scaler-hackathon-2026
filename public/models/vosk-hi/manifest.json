@@ -1,0 +1,9 @@
+{
+  "name": "vosk-model-small-hi-0.22",
+  "source": "https://alphacephei.com/vosk/models/vosk-model-small-hi-0.22.zip",
+  "license": "Apache-2.0",
+  "bytes": 44367158,
+  "sha256": "88bb791cff53a26d2b347dc2a114a80f5660ba34b0dcb02f290803c2f0f1cdb9",
+  "archive": "model.tar.gz",
+  "vocabulary": "words.json"
+}
